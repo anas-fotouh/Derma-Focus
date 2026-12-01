@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>derma focus</title>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#0F2A44;--ac:#0E7C86;--bg:#F5F7F9;--cd:#fff;--tx:#16222F;--mu:#566474;--ln:#DCE3EA;--tn:#E4F1F2;--pad:env(safe-area-inset-top,0px);--gap:clamp(46px,7vw,76px);--gs:clamp(16px,2.4vw,26px);color-scheme:light}
+@media not all{:root:not([data-theme=light]){--nv:#0a1522;--ac:#4fc3cc;--bg:#0f1823;--cd:#16222f;--tx:#e6ebf0;--mu:#a3b1bf;--ln:#27374a;--tn:#17283a;color-scheme:dark}}
+:root[data-theme=dark]{--nv:#0a1522;--ac:#4fc3cc;--bg:#0f1823;--cd:#16222f;--tx:#e6ebf0;--mu:#a3b1bf;--ln:#27374a;--tn:#17283a;color-scheme:dark}
+html{overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom;height:100%;scroll-padding-top:calc(var(--pad) + 70px)}*{box-sizing:border-box}
+body{overflow-x:clip;max-width:100%;margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.9 Almarai,"Segoe UI",system-ui,sans-serif;padding-top:var(--pad);min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--pad);background:var(--nv);z-index:50}
+a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0;overflow-wrap:anywhere}img{max-width:100%}button,input,select,textarea{font-family:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}.mu{color:var(--mu);font-size:13.5px}
+.top{background:var(--nv);color:#cfe0ee;font-size:13px}.top .w{display:flex;justify-content:center;align-items:center;min-height:40px;padding-block:4px}
+.top .d{display:inline-flex;align-items:center;gap:10px;padding:2px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:14px;text-align:center;animation:adg 3.2s ease-in-out infinite}
+.top .d::before{content:"";width:8px;height:8px;border-radius:50%;background:#5fe0a0;flex:none;animation:adp 1.6s ease-out infinite}
+@keyframes adg{0%,100%{transform:translateY(0);text-shadow:0 0 0 rgba(159,216,221,0);box-shadow:0 0 0 rgba(95,224,160,0)}50%{transform:translateY(-2px);text-shadow:0 0 12px rgba(159,216,221,.9);box-shadow:0 4px 16px rgba(95,224,160,.28)}}
+@keyframes adp{0%{box-shadow:0 0 0 0 rgba(95,224,160,.7)}100%{box-shadow:0 0 0 10px rgba(95,224,160,0)}}
+@media(prefers-reduced-motion:reduce){.top .d,.top .d::before{animation:none}}
+.ai{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#0E7C86,#3b6fd8);color:#fff;border:0;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ai svg{width:14px;height:14px}
+header{background:var(--cd);border-bottom:1px solid var(--ln);position:sticky;top:var(--pad);z-index:20}
+.bar{display:flex;align-items:center;gap:10px 12px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:26px;color:var(--nv);letter-spacing:-.5px}.brand b{color:var(--ac)}
+@media not all{:root:not([data-theme=light]) .brand{color:#fff}}
+:root[data-theme=dark] .brand{color:#fff}
+nav{display:flex;gap:4px;flex:1}nav a{padding:8px 14px;font-weight:700;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}nav a:hover,nav a.on{color:var(--ac);border-color:var(--ac)}
+.tb{border:1px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:6px;min-width:38px;height:38px;cursor:pointer;font-size:13px;font-weight:700}
+.tb[aria-pressed=true]{background:var(--nv);color:#fff;border-color:var(--nv)}.lg{display:flex;gap:4px}
+.sr input{min-height:38px;border:1px solid var(--ln);border-radius:6px;padding:0 12px;background:var(--bg);color:var(--tx);width:150px}
+main.w{padding-top:clamp(28px,4vw,48px);padding-bottom:var(--gap)}#app>*+*{margin-top:var(--gap)}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:clamp(18px,3vw,28px)}
+.im{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--tn);border-radius:6px}
+.big .im{aspect-ratio:16/9}.big h2{font-size:clamp(24px,3.2vw,36px);line-height:1.45;margin:14px 0 8px}
+.cat{color:var(--ac);font-weight:800;font-size:13px}.tg{display:inline-block;background:#FFF1CC;color:#6b4400;font-size:11px;padding:0 8px;border-radius:3px;margin-inline-start:6px}
+.sd{display:grid;gap:16px;align-content:start}.sd a{display:grid;grid-template-columns:96px 1fr;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--ln)}.sd .im{aspect-ratio:1}.sd h3{font-size:15px;line-height:1.6}
+.sec{margin:0}.sh{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--nv);margin-bottom:clamp(14px,2.2vw,22px)}
+.sh h2{font-size:20px;background:var(--nv);color:#fff;padding:2px 18px}.sh a{color:var(--ac);font-weight:700;font-size:14px}
+.g{display:grid;gap:var(--gs);grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.cd h3{font-size:16.5px;line-height:1.65;margin:8px 0 4px}.cd p{font-size:14px;color:var(--mu);line-height:1.8}
+.cd:hover h3,.big:hover h2,.sd a:hover h3,.rl a:hover h3{color:var(--ac)}
+.rl a{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln)}.rl h3{font-size:16.5px}.rl .n{font-weight:800;font-size:26px;color:var(--ac);min-width:36px}
+.art{max-width:760px;margin:0 auto}.art h1{font-size:clamp(26px,4vw,38px);line-height:1.5;margin:8px 0}.art .im{aspect-ratio:16/9;margin:20px 0}
+.art .ah{font-size:clamp(20px,2.6vw,24px);margin-top:34px;color:var(--nv);line-height:1.6}:root[data-theme=dark] .art .ah{color:#fff}.srcs{margin-top:32px;border-top:1px solid var(--ln);padding-top:14px}.srcs h3{font-size:16px}.srcs ul{margin:8px 0 0;padding-inline-start:20px;font-size:14px;line-height:2}.srcs a{color:var(--ac);overflow-wrap:anywhere}
+.art p{margin-top:16px;font-size:18px;line-height:2.05}.note{border-top:1px solid var(--ln);margin-top:32px;padding-top:14px}.nt{background:#FFF1CC;color:#6b4400;padding:8px 14px;border-radius:6px;font-size:14px;margin:12px 0}
+.crumb{font-size:13.5px;color:var(--mu);margin-bottom:12px}.crumb a{color:var(--ac)}.pg{font-size:30px;margin-bottom:6px}
+.imw{display:block;position:relative;overflow:hidden;border-radius:6px;isolation:isolate}.imw .im{border-radius:0}
+.imw i{position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,124,134,.26),rgba(47,125,58,.14) 55%,rgba(255,255,255,0));pointer-events:none}
+.imw::before,.imw::after{content:"";position:absolute;border-radius:50%;aspect-ratio:1;pointer-events:none;z-index:1;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.75),rgba(255,255,255,.1) 58%,transparent 72%);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.imw::before{width:58%;top:-24%;inset-inline-end:-8%}.imw::after{width:26%;bottom:9%;inset-inline-start:9%}
+.art .imw{margin:20px 0}.art .imw .im{margin:0}.row .imw{border-radius:4px}
+/* slider (liquid glass) */
+.sl{margin:0}#sls{display:grid}.slide{grid-area:1/1;display:grid;position:relative;min-height:440px;align-items:end;border-radius:28px;overflow:hidden;color:#fff;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 34px rgba(0,0,0,.18)}
+.slide.on{opacity:1;visibility:visible}.slide>.im{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,28,22,.7),rgba(6,28,22,.05) 62%)}
+.sc{position:relative;z-index:1;background:rgba(7,40,32,.62);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.32);border-radius:24px;margin:22px;padding:24px 28px;max-width:620px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.sc h2{color:#fff;font-size:clamp(22px,3.4vw,36px);line-height:1.45;margin:6px 0}.sc p{color:#e8eef4;font-weight:300;margin-bottom:16px}.sk{font-weight:700;font-size:14px;color:#cfe3f4}
+.sc .btn{background:linear-gradient(180deg,#2D8A46,#17592B);border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff}.sc .btn.sm{background:rgba(255,255,255,.16)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.slide.wel{align-items:center;background:linear-gradient(135deg,#6FA8BF 0%,#8FC3C4 36%,#7DB662 72%,#2F7D3A 100%)}.slide.wel::after{background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 55%)}
+.wi2{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:30px;width:100%}.wel .sc{margin:0;max-width:none}
+.yr{text-align:center}.liq{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible;filter:drop-shadow(0 16px 30px rgba(8,50,30,.38))}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;padding:0;margin:14px 0 0}
+.chips li{padding:4px 16px;border-radius:999px;background:rgba(7,40,32,.5);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:14px}
+.orbs i{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.8),rgba(255,255,255,.1) 58%,transparent 72%);border:1px solid rgba(255,255,255,.45);animation:fl 9s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:260px;height:260px;top:-70px;inset-inline-end:6%}.orbs i:nth-child(2){width:150px;height:150px;bottom:6%;inset-inline-start:42%;animation-delay:-3s}.orbs i:nth-child(3){width:84px;height:84px;top:16%;inset-inline-start:47%;animation-delay:-6s}
+@keyframes fl{from{transform:translateY(-10px)}to{transform:translateY(14px)}}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:12px}.dots{display:flex;gap:4px;flex:1}.sdot{width:36px;height:30px;background:none;border:0;position:relative;cursor:pointer;padding:0}.sdot::before{content:"";position:absolute;inset-inline:0;top:12px;height:6px;border-radius:3px;background:var(--mu);opacity:.35}.sdot[aria-current=true]::before{background:var(--ac);opacity:1}
+.ex{padding-bottom:var(--gap)}.ex:empty{display:none}.lp .g{margin-top:clamp(16px,2.4vw,22px)}.exg{display:grid;grid-template-columns:1fr 1fr;gap:var(--gs);align-items:stretch}
+.aix,.sgx{border-radius:24px;padding:clamp(20px,3vw,28px);display:flex;flex-direction:column;gap:14px}
+.aix{background:linear-gradient(135deg,var(--nv) 0%,#0E5E6B 60%,#0E7C86 100%);color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 34px rgba(0,0,0,.14);position:relative;overflow:hidden}
+.aix::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;top:-80px;inset-inline-end:-60px;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55),rgba(255,255,255,.05) 62%,transparent 72%);border:1px solid rgba(255,255,255,.3)}
+.aix>*{position:relative}.aix h2{font-size:22px;color:#fff;display:flex;align-items:center;gap:8px}.aix h2 svg{width:20px;height:20px}
+.aix .pl{align-self:flex-start;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:2px 16px;font-weight:800;font-size:14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cin{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto;min-height:56px;padding:6px 8px 6px 18px;padding-inline:18px 8px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#e3eef5;font-size:15px;cursor:pointer;text-align:start;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.cin span.s{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--nv);display:grid;place-items:center;flex:none;opacity:.7}.cin svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html[dir=rtl] .cin svg{transform:scaleX(-1)}
+.sgx{background:var(--cd);border:1px solid var(--ln);border-top:4px solid var(--ac)}.sgx h2{font-size:22px;color:var(--nv)}
+@media not all{:root:not([data-theme=light]) .sgx h2{color:#fff}}:root[data-theme=dark] .sgx h2{color:#fff}
+.sgx textarea{width:100%;min-height:110px;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--tx);font-size:15px;resize:vertical;line-height:1.8}
+.sgx textarea:focus{outline:2px solid var(--ac);outline-offset:1px}.sgx .btn{align-self:flex-start;border-radius:999px;padding:0 26px;background:linear-gradient(90deg,#0E7C86,#3b6fd8);border-color:transparent;color:#fff}
+#sgm{font-size:13.5px;color:var(--ac);min-height:1.4em}
+@media(max-width:980px){.exg{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--nv);color:#c5d5e3;padding:clamp(32px,5vw,44px) 0 20px;font-size:14px}footer h3{color:#fff;font-size:16px;margin-bottom:10px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:clamp(24px,3vw,32px)}footer ul{list-style:none;margin:0;padding:0}footer li{padding:3px 0}footer a:hover{color:#fff}
+.soc{display:flex;gap:8px;margin-top:14px}.si{width:36px;height:36px;border:1px solid #ffffff44;border-radius:50%;display:grid;place-items:center;color:#d5e1ec}.si svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nlf{display:flex;flex-wrap:wrap;gap:8px}#nlf input[type=email]{flex:1;min-width:150px;min-height:42px;padding:8px 12px;border:1px solid #ffffff48;border-radius:6px;background:#ffffff14;color:#fff}#nlf input::placeholder{color:#9fb4c8}
+#nlf .btn{background:#fff;color:#14263D;border-color:#fff}.fc{display:flex;gap:8px;font-size:12.5px;width:100%}#nlm{width:100%;font-size:13px;color:#fff}
+.fb{border-top:1px solid #ffffff22;margin-top:clamp(20px,3vw,28px);padding-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
+.md{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:100;padding:20px}.md.on{display:grid}
+.mb{background:var(--cd);border-radius:14px;max-width:420px;width:100%;padding:32px;text-align:center}
+.mb .ic{width:60px;height:60px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:linear-gradient(135deg,#0E7C86,#3b6fd8);color:#fff}.mb h2{font-size:24px}.mb p{color:var(--mu);margin:8px 0 18px}
+.btn{min-height:42px;padding:0 20px;border-radius:6px;border:1px solid var(--nv);background:var(--nv);color:#fff;font-weight:700;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.btn.o{background:none;color:var(--tx);border-color:var(--ln)}.btn.d{background:#b3261e;border-color:#b3261e;color:#fff}
+@media not all{:root:not([data-theme=light]) .btn:not(.o):not(.d){background:var(--ac);border-color:var(--ac);color:#06202a}}
+.ap{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:20px;margin-top:16px}.ap label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 4px}
+.ap input:not([type=checkbox]),.ap select,.ap textarea{width:100%;min-height:42px;border:1px solid var(--ln);border-radius:6px;padding:8px 12px;background:var(--bg);color:var(--tx);font-size:15px}
+.row{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}.row .im{aspect-ratio:1;border-radius:4px}
+.ac{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs .on,.btn.on{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}.pv{max-width:300px;margin-top:8px}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.g,.g3{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.sr{display:none}.wi2{grid-template-columns:1fr;padding:18px}.yr{order:-1}}
+@media(max-width:620px){.w{padding:0 16px}.tb{min-width:34px;height:36px;padding:0 6px}.bar>.ai{padding:0;width:36px;height:36px;justify-content:center}.bar>.ai .al{display:none}.bar>.ai svg{width:18px;height:18px}.lg{flex-wrap:wrap}.row{grid-template-columns:56px 1fr}.row .ac{grid-column:1/-1}.art p{font-size:16.5px}.sh h2{font-size:17px;padding:2px 12px}.cin{font-size:14px}.aix h2,.sgx h2{font-size:20px}.g,.g3,.fg{grid-template-columns:1fr}nav{flex-wrap:wrap;order:5;flex-basis:100%}.brand{font-size:22px}.slide{min-height:420px}.sc{margin:12px;padding:18px}.wel .sc{margin:0}.liq{max-width:300px}.chips{display:none}}
+/* ===== Apple-style layer ===== */
+:root{--bg:#f5f5f7;--tx:#1d1d1f;--mu:#6e6e73;--ln:rgba(0,0,0,.09);--tn:#e6f2f3;--gap:clamp(56px,8vw,96px);--gs:clamp(16px,2.2vw,24px);--r:24px;--sh1:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=dark]{--bg:#000;--cd:#1c1c1e;--tx:#f5f5f7;--mu:#a1a1a6;--ln:rgba(255,255,255,.14);--tn:#16282b;--sh1:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.4)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Segoe UI",Almarai,"Noto Sans Arabic",system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+body::before{background:var(--bg)}
+.top{background:var(--bg);color:var(--mu)}.top .d{background:var(--cd);border:1px solid var(--ln);color:var(--tx);box-shadow:var(--sh1);font-weight:700}
+header{background:rgba(245,245,247,.74);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--ln)}
+:root[data-theme=dark] header{background:rgba(0,0,0,.7)}
+.bar{min-height:56px}.brand{font-weight:800;letter-spacing:-.04em}
+nav a{border:0;border-radius:999px;font-weight:600;font-size:14.5px;padding:6px 16px;color:var(--tx);transition:background .25s,color .25s}
+nav a:hover,nav a.on{background:rgba(0,0,0,.06);color:var(--tx);border:0}nav a.on{color:var(--ac)}
+:root[data-theme=dark] nav a:hover,:root[data-theme=dark] nav a.on{background:rgba(255,255,255,.1)}:root[data-theme=dark] nav a.on{color:var(--ac)}
+.tb{border:0;background:rgba(0,0,0,.06);border-radius:999px;color:var(--tx);transition:background .25s}.tb:hover{background:rgba(0,0,0,.1)}
+:root[data-theme=dark] .tb{background:rgba(255,255,255,.12)}.tb[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.sr input{border:0;background:rgba(0,0,0,.06);border-radius:999px;padding:0 18px;color:var(--tx)}:root[data-theme=dark] .sr input{background:rgba(255,255,255,.12)}
+.ai{box-shadow:0 4px 14px rgba(14,124,134,.3);transition:transform .3s var(--ease)}.ai:hover{transform:translateY(-1px)}
+main.w{padding-top:clamp(28px,4vw,48px);padding-bottom:var(--gap)}
+.sh{border:0;margin-bottom:clamp(18px,2.6vw,28px);align-items:baseline}
+.sh h2{background:none;color:var(--tx);padding:0;font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.3}.sh a{color:var(--ac);font-weight:600;font-size:15px}
+.im{border-radius:14px}.cat{letter-spacing:.02em}.tg{background:var(--tn);color:var(--ac);border-radius:999px;padding:1px 10px;font-weight:700}
+.cd{display:block;background:var(--cd);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh1);padding-bottom:20px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.cd:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 22px 44px rgba(0,0,0,.12)}
+.cd .im,.cd .imw{border-radius:0}.cd>.cat,.cd>h3,.cd>p{display:block;margin-inline:20px}.cd>.cat{margin-top:16px}.cd h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.big{display:block;background:var(--cd);border-radius:28px;overflow:hidden;box-shadow:var(--sh1);padding-bottom:28px}.big .im,.big .imw{border-radius:0}
+.big>.cat,.big>h2,.big>p{margin-inline:28px}.big h2{font-weight:700;letter-spacing:-.02em;font-size:clamp(26px,3.4vw,40px)}
+.sd{background:var(--cd);border-radius:28px;box-shadow:var(--sh1);padding:8px 24px;gap:0}.sd a{padding:16px 0;border-bottom:1px solid var(--ln)}.sd a:last-child{border:0}.sd .im,.sd .imw{border-radius:14px}.sd h3{font-weight:600}
+.rl{background:var(--cd);border-radius:28px;box-shadow:var(--sh1);padding:6px 28px}.rl a{padding:20px 0;border-bottom:1px solid var(--ln)}.rl a:last-child{border:0}.rl .n{font-size:30px;font-weight:700}
+.slide{border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,.16);min-height:clamp(420px,52vw,520px)}.sc{border-radius:28px}.ctl{margin-top:18px}
+.pg{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.art h1{font-weight:700;letter-spacing:-.02em;font-size:clamp(30px,4.6vw,48px)}.art p{font-size:18.5px;line-height:2.05}.art .ah{font-weight:700;color:var(--tx)}
+.art .imw,.art>.im{border-radius:24px}.nt{border-radius:14px}
+.btn{border-radius:999px;min-height:44px;padding:0 24px;transition:transform .25s var(--ease),opacity .25s}.btn:hover{transform:translateY(-1px)}
+.aix{border-radius:32px;border:0;box-shadow:0 24px 60px rgba(14,60,70,.25)}.sgx{border-radius:32px;border:0;box-shadow:var(--sh1)}.sgx textarea{border-radius:18px}
+footer{background:var(--cd);color:var(--mu);border-top:1px solid var(--ln);padding:clamp(40px,6vw,64px) 0 24px;font-size:13.5px}
+footer h3{color:var(--tx);font-size:14px;font-weight:700}footer a:hover{color:var(--tx)}footer .brand{color:var(--tx)!important}footer .si{border-color:var(--ln);color:var(--mu)}
+#nlf input[type=email]{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:999px;padding:8px 16px}#nlf input::placeholder{color:var(--mu)}
+#nlf .btn{background:var(--tx);color:var(--bg);border-color:var(--tx)}#nlm{color:var(--ac)}.fb{border-top:1px solid var(--ln)}.fb a{color:var(--ac);font-weight:700}
+.md{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.mb{border-radius:28px;box-shadow:var(--sh1)}
+.ap{border:0;border-radius:22px;box-shadow:var(--sh1)}.ap input:not([type=checkbox]),.ap select,.ap textarea{border-radius:12px}
+.pub{display:flex;flex-direction:column;gap:6px;margin-top:0}.pub.pend{outline:2px solid #e8a317}.pub b{font-size:17px}
+.rvj .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rvj .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rvj .rv{opacity:1;transform:none;transition:none}.cd,.btn,.ai{transition:none}}
+@media(max-width:620px){.big>.cat,.big>h2,.big>p{margin-inline:18px}.sd{padding:4px 16px}.rl{padding:4px 18px}.slide{min-height:420px}}
+</style></head><body>
+<div class="top"><div class="w"><span class="d" id="dt"></span></div></div>
+<header><div class="w bar"><a class="brand" href="#/">derma <b>focus</b></a>
+<nav id="nav"></nav><div class="sr"><input id="q" type="search" aria-label="search"></div>
+<button class="ai" data-ai data-ail type="button"></button><div class="lg" id="lg" role="group" aria-label="Language"></div><button class="tb" id="th" type="button" aria-label="theme">◐</button></div></header>
+<main class="w" id="app"></main>
+<section class="w ex" id="ex"></section>
+<footer><div class="w" id="fo"></div></footer>
+<div class="md" id="md" role="dialog" aria-modal="true"><div class="mb"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></div><h2>derma focus ai</h2><p id="mp" style="font-size:20px;font-weight:800;color:var(--ac)"></p><p id="mx"></p><button class="btn" id="mc" type="button"></button></div></div>
+<script type="application/json" id="site-data">{}</script>
+<script>
+var $=function(s){return document.querySelector(s)},esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var LN=["ar","fr","de","en"],NM=["العربية","FR","DE","EN"],DIR=["rtl","ltr","ltr","ltr"],KS=["news","art","res"],lang=0,AIN="derma focus ai";
+try{lang=+localStorage.getItem("df_lang")||0;if(localStorage.getItem("df_theme")=="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}
+var SP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>';
+var T={home:["الرئيسية","Accueil","Start","Home"],k_news:["الأخبار","Actualités","Nachrichten","News"],k_art:["المقالات","Articles","Artikel","Articles"],k_res:["الأبحاث","Recherches","Forschung","Research"],
+all:["عرض الكل","Tout voir","Alle ansehen","View all"],q:["ابحث…","Rechercher…","Suchen…","Search…"],cnt:["عنصر","éléments","Einträge","items"],read:["اقرأ المزيد","Lire la suite","Weiterlesen","Read more"],more:["المزيد من","Plus de","Mehr","More"],
+latest:["آخر الأخبار","Dernières actualités","Neueste Nachrichten","Latest news"],demo:["تجريبي","Test","Test","Trial"],srcs:["المصادر","Sources","Quellen","Sources"],nf:["المحتوى غير موجود.","Contenu introuvable.","Inhalt nicht gefunden.","Content not found."],
+noTr:["الترجمة غير متوفرة بعد؛ يظهر النص العربي الأصلي.","Traduction pas encore disponible ; texte arabe d’origine affiché.","Übersetzung noch nicht verfügbar; arabischer Originaltext wird angezeigt.","Translation not available yet; showing the original Arabic text."],
+disc:["المحتوى للتوعية ولا يغني عن استشارة الطبيب المختص.","Contenu éducatif, ne remplace pas l’avis d’un médecin.","Bildungsinhalt, ersetzt keine ärztliche Beratung.","Educational content; it does not replace medical advice."],
+tag:["مجلة الجلدية والطب التجميلي","Magazine de dermatologie et médecine esthétique","Magazin für Dermatologie und ästhetische Medizin","Dermatology & aesthetic medicine magazine"],
+fdesc:["أخبار ومقالات وأبحاث الأمراض الجلدية والتجميل الطبي في مكان واحد.","Actualités, articles et recherches en dermatologie et médecine esthétique.","Nachrichten, Artikel und Forschung zu Dermatologie und ästhetischer Medizin.","News, articles and research in dermatology and aesthetic medicine."],
+fw:["ماذا نقدم","Ce que nous offrons","Unser Angebot","What we offer"],fw1:["أخبار الأمراض الجلدية","Actualités dermatologiques","Dermatologie-Nachrichten","Dermatology news"],fw2:["مقالات طبية موثوقة","Articles médicaux fiables","Verlässliche Fachartikel","Trusted medical articles"],fw3:["ملخصات الأبحاث","Résumés de recherche","Forschungszusammenfassungen","Research summaries"],fw4:["قريباً","bientôt","demnächst","coming soon"],
+fs:["الأقسام","Rubriques","Rubriken","Sections"],fnl:["النشرة البريدية","Newsletter","Newsletter","Newsletter"],fnlx:["ملخص تحريري دوري. يمكنك إلغاء الاشتراك في أي وقت.","Un résumé éditorial régulier. Désinscription à tout moment.","Regelmäßige redaktionelle Zusammenfassung. Jederzeit abbestellbar.","A regular editorial digest. Unsubscribe at any time."],
+fnlc:["أوافق على استلام النشرة ومعالجة بريدي لهذا الغرض.","J’accepte de recevoir la newsletter et le traitement de mon e-mail à cette fin.","Ich stimme dem Erhalt des Newsletters und der Verarbeitung meiner E-Mail zu.","I agree to receive the newsletter and to my email being processed for this purpose."],
+fsub:["اشترك","S’abonner","Abonnieren","Subscribe"],fe:["بريدك الإلكتروني","Votre e-mail","Ihre E-Mail","Your email"],
+fbe:["أدخل بريدًا إلكترونيًا صحيحًا.","Saisissez un e-mail valide.","Gültige E-Mail eingeben.","Enter a valid email."],fbc:["يلزم الموافقة للمتابعة.","Le consentement est requis.","Zustimmung erforderlich.","Consent is required."],
+fns:["التحقق ناجح لكن الاشتراك لم يُحفظ: لا مزوّد بريد مرتبط بعد.","Validé mais non enregistré : aucun service d’e-mail connecté.","Geprüft, aber nicht gespeichert: noch kein E-Mail-Dienst verbunden.","Validated but not saved: no email provider is connected yet."],
+fok:["سيفتح تطبيق البريد لإرسال طلب الاشتراك.","Votre messagerie va s’ouvrir pour envoyer la demande.","Ihr Mailprogramm öffnet sich für die Anmeldung.","Your mail app will open to send the request."],
+copy:["جميع الحقوق محفوظة","Tous droits réservés","Alle Rechte vorbehalten","All rights reserved"],dash:["لوحة التحكم","Tableau de bord","Dashboard","Dashboard"],
+prv:["السابق","Précédent","Zurück","Previous"],nxt:["التالي","Suivant","Weiter","Next"],pau:["إيقاف مؤقت","Pause","Pause","Pause"],ply:["تشغيل","Lecture","Abspielen","Play"],sld:["الأخبار المميزة","À la une","Aktuelles","Featured"],
+aiT:["derma focus ai — مساعدك الذكي في الديرماتولوجي","derma focus ai — votre assistant intelligent en dermatologie","derma focus ai — Ihr intelligenter Assistent für Dermatologie","derma focus ai — your smart dermatology assistant"],
+aiX:["نموذج ذكاء اصطناعي متخصص في الديرماتولوجي يصل إليكم مع انطلاقة 2027. قيد العمل — قريباً.","Un modèle d’IA spécialisé en dermatologie arrive avec 2027. En cours de développement — bientôt disponible.","Ein auf Dermatologie spezialisiertes KI-Modell startet 2027. In Arbeit – demnächst verfügbar.","A dermatology-specialized AI model arrives with 2027. Work in progress — coming soon."],
+aiB:["اعرف المزيد","En savoir plus","Mehr erfahren","Learn more"],aiS:["قيد العمل — قريباً","En cours — bientôt disponible","In Arbeit — demnächst","Work in progress — coming soon"],
+aiD:["نعمل على مساعد ذكي متخصص في الديرماتولوجي. ترقّبوه قريباً.","Nous développons un assistant intelligent spécialisé en dermatologie. À suivre.","Wir entwickeln einen intelligenten Assistenten für Dermatologie. Bleiben Sie dran.","We are building a smart assistant specialized in dermatology. Stay tuned."],ok:["حسناً","OK","OK","OK"],
+aiMock:["سيعمل النموذج في 2027","Le modèle sera opérationnel en 2027","Das Modell startet 2027","The model goes live in 2027"],
+aiPh:["ابدأ محادثتك مع dermafocus ai","Commencez votre conversation avec dermafocus ai","Starte dein Gespräch mit dermafocus ai","Start your conversation with dermafocus ai"],
+snd:["إرسال","Envoyer","Senden","Send"],
+sgT:["رأيك يهمّنا","Votre avis compte","Ihre Meinung zählt","Your opinion matters"],
+sgX:["كل فكرة منك تساعدنا على النمو وتقديم محتوى أجمل لك. اكتب لنا اقتراحك، وسنقرؤه بكل سرور.","Chaque idée nous aide à grandir et à vous offrir un meilleur contenu. Écrivez-nous votre suggestion, nous la lirons avec plaisir.","Jede Idee hilft uns zu wachsen und Ihnen bessere Inhalte zu bieten. Schreiben Sie uns Ihren Vorschlag – wir lesen ihn gern.","Every idea helps us grow and bring you better content. Share your suggestion — we’d love to read it."],
+sgP:["اكتب اقتراحك هنا…","Écrivez votre suggestion ici…","Schreiben Sie Ihren Vorschlag hier…","Write your suggestion here…"],
+sgB:["أرسل اقتراحك","Envoyer ma suggestion","Vorschlag senden","Send suggestion"],
+sgE:["اكتب اقتراحك أولاً.","Écrivez d’abord votre suggestion.","Bitte zuerst einen Vorschlag schreiben.","Please write your suggestion first."],
+sgOk:["شكراً لك! سيفتح تطبيق البريد لإرسال اقتراحك.","Merci ! Votre messagerie va s’ouvrir pour envoyer votre suggestion.","Danke! Ihr Mailprogramm öffnet sich, um den Vorschlag zu senden.","Thank you! Your mail app will open to send your suggestion."],
+sgNs:["اقتراحك جاهز لكن لم يُرسل: لم يُربط بريد إلكتروني بعد.","Suggestion prête mais non envoyée : aucun e-mail connecté.","Vorschlag bereit, aber nicht gesendet: noch keine E-Mail verbunden.","Your suggestion is ready but was not sent: no email is connected yet."]};
+function t(k){var v=T[k];return v?(v[lang]||v[0]):k}
+var ART=[["حب الشباب: الأسباب وخيارات العلاج","أمراض شائعة","ينتج حب الشباب عن انسداد المسام وزيادة الزهم والالتهاب ونمو البكتيريا. تتدرج العلاجات من الغسول والريتينويدات الموضعية إلى المضادات الحيوية والعلاجات الفموية بحسب الشدة، وتحتاج الحالات المتوسطة والشديدة لمراجعة طبيب الجلدية لتجنب الندبات."],
+["الصدفية: مرض مناعي لا يقتصر على الجلد","أمراض شائعة","الصدفية مرض التهابي مزمن يسرّع تجدد خلايا الجلد فتظهر لويحات حمراء متقشرة. قد يترافق مع التهاب المفاصل، وتتنوع خياراته بين الكريمات والعلاج الضوئي والأدوية الجهازية والبيولوجية."],
+["الأكزيما والعناية اليومية بالبشرة","أمراض شائعة","التهاب الجلد التأتبي حالة مزمنة تتميز بالجفاف والحكة. الترطيب المنتظم وتجنب المهيجات واستخدام الستيرويدات الموضعية أو مثبطات الكالسينيورين وفق إرشاد الطبيب هي أساس السيطرة عليها."],
+["الواقي الشمسي: كيف تختاره وتستخدمه","وقاية","يُنصح بواقٍ واسع الطيف بعامل حماية 30 فأكثر، يُطبَّق بكمية كافية قبل الخروج بنحو 15 دقيقة ويُعاد كل ساعتين أو بعد السباحة والتعرق. الحماية الشمسية تقلل مخاطر الشيخوخة المبكرة وسرطان الجلد."],
+["سرطان الجلد: العلامات المبكرة للكشف","وقاية","قاعدة ABCDE تساعد في ملاحظة الشامات المريبة: عدم التماثل، حدود غير منتظمة، تعدد الألوان، قطر أكبر من 6 ملم، وتغير مع الوقت. الكشف المبكر يرفع نسب الشفاء بشكل كبير."],
+["الوردية (روزاسيا) ومحفزاتها","أمراض شائعة","تظهر الوردية كاحمرار دائم وأوعية دقيقة وحبوب التهابية في الوجه. تساعد معرفة المحفزات كالحرارة والتوابل والتعرض للشمس، إلى جانب العلاجات الموضعية والفموية التي يحددها الطبيب."],
+["تساقط الشعر: أنواعه وتقييمه","الشعر والأظافر","يتنوع التساقط بين الصلع الوراثي والتساقط الكربي بعد الضغوط أو المرض والثعلبة. يبدأ التقييم بالفحص والتحاليل المناسبة لتحديد النوع قبل اختيار العلاج."],
+["الثعلبة البقعية: ما الذي نعرفه؟","الشعر والأظافر","الثعلبة اضطراب مناعي يسبب بقعاً خالية من الشعر دون التهاب ظاهر. قد يعود الشعر تلقائياً، وتتوفر علاجات موضعية وحقن وأدوية حديثة للحالات الممتدة."],
+["الفطريات الجلدية: القوباء والسعفة","عدوى","تسببها فطريات تعيش على الطبقة السطحية من الجلد والشعر والأظافر. تُعالج بمضادات الفطريات الموضعية أو الفموية مع الحفاظ على الجفاف والنظافة وعدم مشاركة الأدوات الشخصية."],
+["الهربس والقوباء المنطقية","عدوى","فيروس الهربس البسيط يسبب تقرحات متكررة، أما القوباء المنطقية فتنتج عن إعادة تنشيط فيروس الحماق وتسبب طفحاً مؤلماً. البدء المبكر بمضادات الفيروسات يخفف المدة والمضاعفات، ويتوفر لقاح للقوباء المنطقية."],
+["التهاب الجلد الدهني وقشرة الرأس","أمراض شائعة","حالة شائعة تسبب قشوراً واحمراراً في مناطق غنية بالغدد الدهنية. تفيد الشامبوهات المضادة للفطريات والعلاجات الموضعية الخفيفة في ضبطها."],
+["البهاق: فقد الصبغة وخيارات العلاج","الصبغة","في البهاق تفقد الخلايا الصباغية وظيفتها فتظهر بقع بيضاء. تشمل الخيارات الموضعية والعلاج الضوئي والجراحي، ويُنصح بالحماية الشمسية للمناطق المصابة."],
+["الكلف والتصبغات الداكنة","الصبغة","يرتبط الكلف بالهرمونات والشمس والوراثة. أساس العلاج الحماية الشمسية الصارمة مع مفتحات موضعية بإشراف طبي لتجنب تفاقم التصبغ."],
+["الشرى (الأرتيكاريا): متى يكون مزمناً؟","أمراض شائعة","يتميز الشرى بحبات منتفخة مثيرة للحكة تزول خلال ساعات. يُعد مزمناً إذا استمر أكثر من ستة أسابيع، وتتوفر مضادات هيستامين وعلاجات متقدمة بوصفة طبية."],
+["الثآليل: العدوى والعلاج","عدوى","تسببها فيروسات الورم الحليمي البشري وتنتقل بالتلامس. تتنوع العلاجات بين التجميد والمواد المقشرة والعلاج المناعي، وقد تتكرر الإصابة."],
+["الجرب: التشخيص والعلاج","عدوى","يسبب الجرب حكة شديدة ليلية بسبب عث يحفر في الجلد. يُعالج الشخص المصاب والمخالطون معاً مع غسل الملابس والفراش بالماء الساخن."],
+["الندبات وخيارات تحسينها","التجميل الطبي","تتفاوت الندبات في نوعها، من الضامرة إلى الضخامية والجدرية. تشمل الخيارات الحقن والليزر والإبر الدقيقة والسيليكون بحسب نوع الندبة وعمرها."],
+["الريتينويدات: حليف العناية بالبشرة","العناية بالبشرة","مشتقات فيتامين أ تحسّن تجدد الخلايا وتخفف حب الشباب وعلامات التقدم في العمر. يُبدأ بتركيز منخفض مع ترطيب وحماية شمسية، ولا تُستخدم أثناء الحمل."],
+["فيتامين سي ومضادات الأكسدة للبشرة","العناية بالبشرة","تساعد مضادات الأكسدة الموضعية في تقليل أضرار الأشعة والتصبغ. يهم ثبات التركيبة وتركيزها وطريقة حفظها لضمان فعاليتها."],
+["حاجز الجلد والترطيب الصحيح","العناية بالبشرة","يحافظ حاجز الجلد على الماء ويمنع دخول المهيجات. المرطبات التي تحتوي السيراميد والجلسرين تدعم الحاجز، ويُفضل وضعها على بشرة رطبة بعد الاستحمام."],
+["الليزر في طب الجلدية","التجميل الطبي","تُستخدم أنواع الليزر في الأوعية والتصبغات وإزالة الشعر والندبات. اختيار الجهاز المناسب وإجراء الجلسات على يد مختص يقلل المضاعفات خاصة في البشرة الداكنة."],
+["البوتوكس والفيلر: ما يجب أن تعرفه","التجميل الطبي","البوتوكس يرخي العضلات المسببة للتجاعيد الديناميكية، والفيلر يعوض الحجم المفقود. تُجرى الإجراءات بمنتجات مرخصة وعلى يد طبيب مؤهل لتقليل المخاطر."],
+["القشور الكيميائية: الفوائد والمحاذير","التجميل الطبي","تحسّن القشور سطحية الجلد والتصبغات وحب الشباب. تختلف بحسب العمق، وتتطلب حماية شمسية وعناية بعدها لتجنب التصبغ."],
+["العناية ببشرة الرضّع","الأطفال","بشرة الرضيع أرق وأسرع جفافاً. يفضل الاستحمام القصير بماء فاتر ومنظف لطيف، وترطيب يومي، وتجنب العطور القوية."],
+["الجلد وتقدم العمر","العناية بالبشرة","تقل مرونة الجلد وتتباطأ عملية الترميم مع العمر، وتتفاقم آثار الشمس. الحماية الشمسية والترطيب والإقلاع عن التدخين من أهم العوامل الوقائية."],
+["التغذية والجلد: ماذا تقول الأدلة؟","نمط الحياة","تشير دراسات إلى ارتباط الأنظمة عالية السكر ومنتجات الألبان لدى بعض الأشخاص بتفاقم حب الشباب. النظام المتوازن الغني بالخضار والأسماك يدعم صحة الجلد بوجه عام."],
+["النوم والتوتر وأثرهما على الجلد","نمط الحياة","يزيد التوتر من التهاب الجلد ويفاقم الأكزيما والصدفية وحب الشباب. الانتظام في النوم وتقنيات الاسترخاء تدعم استجابة الجلد للعلاج."],
+["أمراض الأظافر: متى تستشير الطبيب؟","الشعر والأظافر","تغير لون الأظافر أو سمكها أو شكلها قد يدل على فطريات أو صدفية أو أسباب جهازية. يُنصح بالفحص عند أي تغير مستمر أو مؤلم."],
+["التعرق المفرط: خيارات علاجية","أمراض شائعة","يعاني البعض من فرط التعرق الموضعي. تبدأ الخيارات بمضادات التعرق المحتوية على الألمنيوم ثم الأيونتوفوريسيس وحقن البوتوكس والأدوية."],
+["الحساسية التلامسية: كيف نكشف المسبب؟","أمراض شائعة","تنتج عن تفاعل الجلد مع مواد كالنيكل والعطور والمطاط. يساعد اختبار اللصاقة في تحديد المسبب وتجنبه."]];
+var NEW=["الحماية الشمسية اليومية تبقى خط الدفاع الأول ضد سرطان الجلد","أهمية الفحص الذاتي الدوري للشامات","التعرف إلى الفرق بين الأكزيما وحساسية الجلد","هل ترتبط الصدفية بأمراض القلب؟ ما يجب معرفته","حب الشباب لدى البالغين: لماذا يزداد لدى النساء؟","الليزر وإزالة الشعر: عوامل نجاح الجلسات","تطور العلاجات البيولوجية في الأمراض الالتهابية الجلدية","العناية بالبشرة في الشتاء وجفاف الجلد","الأطفال والأكزيما: دور الترطيب المبكر","الثعلبة: ما الجديد في خيارات العلاج؟","تقييم منتجات التفتيح: ماذا يجب الحذر منه؟","العدوى الفطرية في الصيف وأسبابها","اللقاح ضد القوباء المنطقية لدى كبار السن","الندبات بعد حب الشباب: أحدث الخيارات","الجلد والصحة النفسية: علاقة متبادلة","التصبغات بعد الالتهاب: كيف نخففها؟","الفيتامينات الموضعية وفعاليتها في الأبحاث","العلاج الضوئي للصدفية والبهاق","تحذير من منتجات تفتيح البشرة غير المرخصة","الوردية والمحفزات الغذائية","التقشير الكيميائي وحماية البشرة بعده","فرط التعرق: خيارات تتجاوز مضادات التعرق","التهاب الجلد الدهني وعلاقته بالفطريات","حماية الأطفال من الشمس في الصيف","مستحضرات التجميل والحساسية التلامسية","العناية بالأظافر والوقاية من الفطريات","تأثير التدخين على الجلد وشيخوخته","اختبار اللصاقة: متى يُطلب؟","الشرى المزمن: خيارات العلاج المتقدمة","الجلد والنوم: كيف يؤثر الأرق على البشرة؟"];
+
+var RES=[["مراجعة: العلاجات البيولوجية في الأكزيما المتوسطة إلى الشديدة","أبحاث سريرية"],["دراسة حول فعالية الواقيات الشمسية المعدنية والكيميائية","وقاية"],["الميكروبيوم الجلدي ودوره في حب الشباب","أبحاث أساسية"],["الذكاء الاصطناعي في تشخيص آفات الجلد من الصور","تقنيات"],["العلاج الضوئي وعلاقته بالبهاق: مراجعة منهجية","أبحاث سريرية"],["عوامل الخطر الوراثية للثعلبة البقعية","أبحاث أساسية"],
+"دور فيتامين د في الأمراض الجلدية المناعية","مثبطات JAK الموضعية في البهاق: مراجعة","الصدفية واضطرابات الأيض: دراسة تتبعية","الأيزوتريتينوين بجرعات منخفضة في حب الشباب","الواقيات الشمسية والتصبغ في البشرة الداكنة","محور الأمعاء والجلد: ما الأدلة المتاحة؟","الليزر الجزئي لعلاج الندبات: تجربة سريرية","أثر تلوث الهواء على الأكزيما","التصوير الجلدي (الديرموسكوبي) وكشف الميلانوما","العلاجات المناعية لسرطان الجلد الميلانيني","الثعلبة ومثبطات JAK: نتائج طويلة المدى","البروبيوتيك وحب الشباب: مراجعة منهجية","التصبغ بعد الالتهاب: مقارنة علاجات موضعية","الإبر الدقيقة مع البلازما الغنية بالصفائح","الحكة المزمنة: آليات عصبية وخيارات جديدة","الوقاية من الأكزيما لدى الرضّع بالمرطبات","الوردية والميكروبيوم: دراسة مقارنة","مقاومة المضادات الحيوية في عدوى الجلد","مقاومة مضادات الفطريات في الفطريات الجلدية","التهاب الغدد العرقية القيحي: العلاج البيولوجي","الشيخوخة الضوئية والريتينويدات: مراجعة","الأشعة فوق البنفسجية الطويلة وتأثيرها على الجلد","سرطان الخلايا القاعدية: خيارات غير جراحية","الطب عن بعد في الجلدية: دقة التشخيص"];
+function REAL(){return[
+{id:"real-n1",k:"news",c:"موافقات دوائية",t:"موافقة أمريكية على أول علاج جهازي لمرض البهاق غير القطعي",s:"وافقت إدارة الغذاء والدواء الأمريكية على أوبادسيتينيب بالفم لمن هم في سن 12 عامًا فأكثر، ليكون أول علاج جهازي معتمد لهذه الحالة.",d:"2026-11-23",demo:1,
+b:`أعلنت شركة أبفي في 23 نوفمبر 2026 أن إدارة الغذاء والدواء الأمريكية وافقت على دواء أوبادسيتينيب (اسمه التجاري ريفنوك) بجرعة 15 ملغ مرة واحدة يوميًا عن طريق الفم، لعلاج البهاق غير القطعي لدى البالغين والمراهقين من عمر 12 سنة فأكثر. وبذلك يصبح أول علاج جهازي، أي يعمل على مستوى الجسم كله، معتمدًا لهذه الحالة في الولايات المتحدة.
+البهاق غير القطعي هو الشكل الأكثر شيوعًا من المرض، وهو اضطراب مناعي ذاتي مزمن تتلف فيه المناعة الخلايا المنتجة للصباغ، فتظهر بقع فاتحة على الجلد قد تتسع أو تستقر دون أن يمكن التنبؤ بمسارها. ويؤكد أطباء ومنظمات معنية بالمرض أن عبئه لا يقتصر على تغير لون الجلد، بل يمتد إلى الجانب النفسي والاجتماعي.
+استندت الموافقة إلى برنامج «فيتي-أب» من المرحلة الثالثة، وهو دراستان متماثلتان عشوائيتان مضبوطتان بدواء وهمي ومزدوجتا التعمية، شملتا بالغين ومراهقين من المرشحين للعلاج الجهازي. وكانت الشركة قد ذكرت عند الموافقة الأوروبية في يوليو 2026 أن الدواء حقق تحسنًا ذا دلالة إحصائية في عودة الصبغة في الوجه وفي الجسم عند الأسبوع 48 مقارنة بالوهمي.
+يُذكر أن الشركة قدّمت طلبات الاعتماد إلى الجهتين الأمريكية والأوروبية في فبراير 2026، وأن المفوضية الأوروبية سبقت إلى الموافقة في 29 يوليو من العام نفسه.
+ماذا يعني ذلك للمرضى؟ هو خيار إضافي إلى جانب العلاجات الموضعية والعلاج الضوئي، ويناسب من يرى الطبيب أنهم مرشحون للعلاج الجهازي. وكغيره من أدوية فئته، تُراجَع معه تحذيرات السلامة قبل البدء، كما أن سلامته وفعاليته لم تُقيَّما لدى من هم دون 12 عامًا. والقرار دائمًا بين المريض وطبيبه المختص.`,
+src:[["AJMC — FDA Approves Upadacitinib as First Systemic Therapy for Vitiligo","https://www.ajmc.com/view/fda-approves-upadacitinib-as-first-systemic-therapy-for-vitiligo"],["HCPLive — Upadacitinib (Rinvoq) Receives FDA Approval for Nonsegmental Vitiligo","https://www.hcplive.com/view/upadacitinib-rinvoq-fda-approval-nonsegmental-vitiligo"],["AbbVie — إعلان الموافقة الأمريكية (PR Newswire)","https://www.prnewswire.com/news-releases/abbvies-rinvoq-upadacitinib-approved-as-the-first-systemic-therapy-in-the-us-to-treat-adult-and-pediatric-patients-with-nonsegmental-vitiligo-302948650.html"],["AbbVie — إعلان الموافقة الأوروبية","https://news.abbvie.com/2026-07-29-AbbVie-Announces-European-Commission-Approval-of-RINVOQ-R-upadacitinib-for-the-Treatment-of-Adults-and-Adolescents-with-Non-segmental-Vitiligo"]]},
+{id:"real-n2",k:"news",c:"أبحاث سريرية",t:"دواء فموي جديد للأكزيما التأتبية يحقق هدفه الأساسي في تجربة المرحلة 2ب",s:"أعلنت شركة كايميرا نتائج إيجابية لدواء KT-621 الذي يعمل بآلية جديدة تستهدف بروتين STAT6، مع خطة لبدء المرحلة الثالثة بحلول منتصف 2027.",d:"2026-11-23",demo:1,
+b:`أعلنت شركة كايميرا ثيرابيوتيكس في 23 نوفمبر 2026 نتائج إيجابية بعد 16 أسبوعًا من تجربة «برودن 2» من المرحلة 2ب لدواء KT-621 عن طريق الفم، لعلاج الأكزيما التأتبية المتوسطة إلى الشديدة. والدواء من فئة جديدة تُسمى محلِّلات STAT6، وهو بروتين داخل الخلايا لازم لنقل إشارات الإنترلوكينين 4 و13 المرتبطين بالالتهاب في هذا المرض، وهما المساران اللذان تستهدفهما أدوية بيولوجية قائمة.
+بحسب الشركة، شملت التجربة 244 مشاركًا وُزّعوا عشوائيًا، أكمل 234 منهم فترة العلاج مزدوجة التعمية، ودخل 230 في مرحلة المتابعة المفتوحة. وحققت الجرعات الثلاث جميع الأهداف الأساسية والثانوية بفروق ذات دلالة إحصائية مقارنة بالوهمي في الأسبوع 16.
+وفي الجرعة المتوسطة، بلغ الانخفاض المعدّل مقارنة بالوهمي في مؤشر شدة الأكزيما ومساحتها (EASI) نحو 45%، وبلغت نسبة من حققوا تحسنًا 75% في المؤشر نفسه نحو 40% مقارنة بالوهمي، وبلغت نسبة من خفّت لديهم الحكة بأربع نقاط فأكثر نحو 38%. وذكرت الشركة أن الدواء كان جيد التحمل وأن بيانات الأمان مطمئنة.
+تخطط الشركة لبدء أول تجربة من المرحلة الثالثة بحلول منتصف 2027 بشرط التنسيق مع الجهات التنظيمية، كما تُجرى تجربة أخرى للدواء نفسه في الربو الإيوزيني تُنتظر نتائجها أواخر 2027.
+تنبيه مهم: هذه نتائج أعلنتها الشركة المطوِّرة نفسها في مرحلة وسيطة، والدواء لم يُعتمد بعد ولن يتوفر قبل سنوات إن نجحت المراحل التالية. لا يُغني ذلك عن العلاجات المعتمدة حاليًا ولا عن متابعة الطبيب.`,
+src:[["Kymera — إعلان نتائج BROADEN2 (عبر MENAFN)","https://menafn.com/1112007460/Kymera-Therapeutics-Announces-Positive-Results-From-BROADEN2-Phase-2B-Clinical-Trial-Of-KT-621-A-First-In-Class-Oral-STAT6-Degrader-In-Patients-With-Moderate-To-Severe-Atopic-Dermatitis"],["HCPLive — KT-621 Meets Primary End Point in Phase 2b BROADEN2","https://www.hcplive.com/view/kt-621-meets-primary-end-point-in-phase-2b-broaden2-atopic-dermatitis-trial"],["ClinicalTrials.gov — NCT07217015","https://clinicaltrials.gov/study/NCT07217015"]]},
+{id:"real-a1",k:"art",c:"أمراض الصباغ",t:"البهاق: ماذا يحدث في الجلد؟ وكيف تغيّرت خيارات العلاج؟",s:"دليل شامل يشرح أسباب البهاق وأنواعه وأهداف علاجه، وما الجديد بعد أول موافقة أمريكية على علاج جهازي له.",d:"2026-11-30",demo:1,
+b:`## ما هو البهاق؟
+البهاق مرض جلدي مزمن تظهر فيه بقع فاتحة أو بيضاء لأن الخلايا الصباغية (الميلانوسيتات) التي تمنح الجلد لونه تتوقف عن العمل أو تُتلف في مناطق معينة. وهو ليس معديًا ولا ينتقل بالمخالطة، ولا علاقة له بالنظافة أو بالطعام. يمكن أن يبدأ في أي عمر، ويظهر غالبًا في الوجه واليدين والقدمين والمناطق المحيطة بالفم والعينين.
+## لماذا يحدث؟
+يُصنَّف البهاق مرضًا مناعيًا ذاتيًا، أي أن جهاز المناعة يهاجم خلايا الجسم نفسها، وهنا الخلايا الصباغية. وتتداخل عوامل وراثية مع محفزات بيئية، وقد يرتبط أحيانًا بأمراض مناعية أخرى مثل أمراض الغدة الدرقية، ولذلك قد يطلب الطبيب فحوصات للغدة. ومن المعروف أن إصابات الجلد المتكررة أو الاحتكاك قد تحفز ظهور بقع جديدة في المكان نفسه لدى بعض المصابين.
+## الأنواع: غير القطعي والقطعي
+غير القطعي هو الأكثر شيوعًا، وتكون بقعه عادةً متناظرة على جانبي الجسم، وقد يتقدم ويتسع على مراحل. أما القطعي فيصيب منطقة واحدة غالبًا في جانب من الجسم، ويتقدم عادةً مدة محدودة ثم يستقر. ويحدد الطبيب النوع بالفحص السريري، وقد يستعين بمصباح خاص لإظهار البقع.
+## أهداف العلاج
+يقوم علاج البهاق على ثلاثة أهداف مترابطة: إيقاف تقدم المرض وتثبيته، وإعادة الصبغة إلى المناطق المصابة، ثم الحفاظ على النتيجة ومنع الانتكاس. ويحتاج الأمر صبرًا، فعودة اللون بطيئة وقد تستغرق شهورًا، وتتفاوت الاستجابة بين منطقة وأخرى؛ فالوجه يستجيب غالبًا أفضل من اليدين والقدمين.
+## الخيارات المتاحة اليوم
+تشمل الخيارات الشائعة الكورتيزونات الموضعية ومثبطات الكالسينيورين الموضعية، وهي تُستخدم تحت إشراف الطبيب لتجنب آثارها الجانبية، والعلاج الضوئي بالأشعة فوق البنفسجية ضيقة النطاق (NB-UVB) بجلسات منتظمة، وكريمات موضعية من فئة مثبطات JAK. وفي حالات مختارة من البهاق المستقر يمكن النظر في الجراحة بزراعة الخلايا الصباغية. ويساعد المكياج الطبي والمستحضرات الملونة على تغطية البقع لمن يرغب في ذلك.
+## الجديد: أول علاج جهازي
+في 23 نوفمبر 2026 وافقت إدارة الغذاء والدواء الأمريكية على أوبادسيتينيب بالفم (15 ملغ يوميًا) للبالغين والمراهقين من 12 عامًا فأكثر المصابين بالبهاق غير القطعي، ليكون أول علاج جهازي معتمد له، وذلك بعد موافقة أوروبية في يوليو 2026. واعتمد القرار على دراستين من المرحلة الثالثة. ويُعدّ هذا الخيار مناسبًا لمن يقدّر الطبيب أنهم مرشحون للعلاج الجهازي، وله تحذيرات سلامة تُناقش بالتفصيل قبل البدء وتتطلب متابعة دورية، كما أن توفره يختلف من بلد إلى آخر.
+## الجانب النفسي والرعاية المتكاملة
+لا يقتصر أثر البهاق على الجلد؛ فكثير من المصابين يتأثرون في ثقتهم بأنفسهم وعلاقاتهم، وقد يجدون صعوبة في الظهور الاجتماعي. لذلك يدعو متخصصون إلى رعاية متعددة التخصصات تجمع طبيب الجلدية والدعم النفسي، وقد تشمل أطباء آخرين عند وجود أمراض مناعية مصاحبة.
+## نصائح عملية
+استخدم واقي شمس واسع الطيف بعامل حماية 30 فأكثر على المناطق المكشوفة، لأن البقع الفاتحة تحترق بسهولة. وتجنب الاحتكاك والخدوش والوشم في المناطق المعرضة، وابدأ العلاج مبكرًا لأن الاستجابة تكون غالبًا أفضل. واحذر من الوصفات والمنتجات غير المثبتة التي تَعِد بالشفاء السريع، ولا تتوقف عن علاج وصفه الطبيب دون استشارته.
+## متى تراجع الطبيب؟
+راجع طبيب الجلدية عند ظهور أي بقع فاتحة جديدة، أو إذا اتسعت البقع بسرعة، أو ظهرت علامات تعب شديد أو أعراض في الغدة الدرقية، أو تأثرت حالتك النفسية. وكلما كان التشخيص أبكر كانت خيارات العلاج أوسع.`,
+src:[["AJMC — FDA Approves Upadacitinib as First Systemic Therapy for Vitiligo","https://www.ajmc.com/view/fda-approves-upadacitinib-as-first-systemic-therapy-for-vitiligo"],["AbbVie — الموافقة الأوروبية على أوبادسيتينيب للبهاق","https://news.abbvie.com/2026-07-29-AbbVie-Announces-European-Commission-Approval-of-RINVOQ-R-upadacitinib-for-the-Treatment-of-Adults-and-Adolescents-with-Non-segmental-Vitiligo"],["AbbVie — طلب الاعتماد (فبراير 2026)","https://news.abbvie.com/2026-02-03-AbbVie-Submits-Regulatory-Applications-to-FDA-and-EMA-for-Upadacitinib-RINVOQ-R-in-Adults-and-Adolescents-With-Vitiligo"],["AJMC — Multidisciplinary Care for Vitiligo: Beyond Dermatology","https://www.ajmc.com/view/multidisciplinary-care-for-vitiligo-beyond-dermatology"]]},
+{id:"real-a2",k:"art",c:"الأمراض الالتهابية",t:"الأكزيما التأتبية: من المرطبات إلى الأدوية الذكية",s:"شرح مبسط لأسباب الأكزيما التأتبية وطرق السيطرة عليها، وكيف تتطور العلاجات نحو أدوية فموية تستهدف مسارات التهاب محددة.",d:"2026-11-29",demo:1,
+b:`## ما هي الأكزيما التأتبية؟
+الأكزيما التأتبية (التهاب الجلد التأتبي) مرض جلدي التهابي مزمن يتميز بجفاف الجلد وحكة شديدة واحمرار وتقشر، وتأتي أعراضه على شكل نوبات تتخللها فترات هدوء. يبدأ غالبًا في الطفولة، لكنه قد يستمر أو يظهر لأول مرة في البلوغ. والحكة هي أكثر ما يرهق المصابين، فهي تعطل النوم والتركيز وتدفع إلى الحك الذي يزيد الالتهاب ويُضعف الجلد أكثر.
+## لماذا تحدث؟
+يجتمع في هذا المرض عاملان رئيسان: ضعف حاجز الجلد الذي يفقد الرطوبة ويسمح بدخول المهيجات، وخلل في المناعة يغلب عليه ما يسمى الالتهاب من النمط الثاني، وتؤدي فيه رسائل كيميائية مثل الإنترلوكين 4 و13 دورًا مهمًا. وللوراثة دور، كما أن البيئة تحرّك النوبات: الجفاف، والتعرق، والصابون القاسي، وبعض الأقمشة الخشنة، والتوتر، وأحيانًا مثيرات تحسسية مثل الغبار.
+## الأساس: العناية اليومية
+تظل العناية اليومية حجر الأساس مهما تطورت الأدوية. يُنصح بترطيب الجلد بانتظام، وبخاصة بعد الاستحمام مباشرة، بمرطب خالٍ من العطور، واستخدام حمام قصير بماء فاتر ومنظفات لطيفة، وتقليم الأظافر لتقليل أذى الحك، وارتداء الأقمشة القطنية الناعمة، ومحاولة التعرف على المحفزات الشخصية وتجنبها.
+## العلاجات الموضعية
+عند النوبات يصف الطبيب عادةً كورتيزونات موضعية بقوة مناسبة لموضع الإصابة وعمر المريض ولمدة محددة، ومثبطات الكالسينيورين الموضعية للمناطق الحساسة كالوجه، وهناك أيضًا كريمات غير ستيرويدية جديدة مثل مثبطات PDE4 الموضعية التي تخضع لدراسات واسعة. والمهم الالتزام بتعليمات الطبيب في المدة والكمية، فالإفراط أو التوقف المفاجئ كلاهما يضر.
+## حين لا تكفي الموضعيات
+في الحالات المتوسطة إلى الشديدة أو المقاومة، تُستخدم علاجات جهازية: أدوية بيولوجية تحقن تستهدف مسار الإنترلوكين 4 و13، وأدوية فموية من فئة مثبطات JAK لها تحذيرات سلامة تستوجب تقييمًا ومتابعة، وكذلك العلاج الضوئي أو مثبطات المناعة التقليدية في حالات مختارة.
+## ما الجديد في الأفق؟
+تتجه الأبحاث إلى أدوية فموية تستهدف آليات أدق. ففي نوفمبر 2026 أعلنت شركة كايميرا نتائج إيجابية للمرحلة 2ب لدواء KT-621، وهو محلِّل لبروتين STAT6 الذي تعتمد عليه إشارات الإنترلوكين 4 و13، وأظهر تحسنًا في شدة الأكزيما والحكة مقارنة بالوهمي. وتنتظر الشركة بدء المرحلة الثالثة بحلول منتصف 2027، أي أن الدواء لا يزال بعيدًا عن الاعتماد.
+وتشير مقالات متخصصة إلى أن نسبة كبيرة من المرضى المؤهلين للعلاج البيولوجي، تقدرها إحداها بنحو 85%، لا يحصلون على علاج جهازي، ولذلك يُنظر إلى الخيارات الفموية بأمل أن توسع الوصول إلى العلاج، وهو تقدير صحفي وليس إحصاءً رسميًا.
+## نصائح عملية
+لا تؤجل الترطيب في أيام الهدوء فهو يطيل فترات الاستقرار. وسجّل الأطعمة أو المنتجات التي تسبق نوباتك بدل حذف أصناف غذائية بلا دليل، خاصة عند الأطفال. وتجنب الصابون المعطر والمنظفات القاسية. وإن أثّرت الحكة في نومك أو دراستك أو عملك فهذا سبب كافٍ لاستشارة الطبيب.
+## متى تراجع الطبيب؟
+راجع الطبيب عند ظهور صديد أو قشور صفراء أو حمى مع الطفح (فقد تكون عدوى تحتاج علاجًا)، أو إذا لم تتحسن الأعراض بالعناية والعلاجات الموضعية، أو إذا أثرت الحكة على نومك وحياتك اليومية، أو إذا كنت تستخدم الكورتيزون الموضعي بشكل متواصل دون إشراف.`,
+src:[["Kymera — إعلان نتائج BROADEN2 (عبر MENAFN)","https://menafn.com/1112007460/Kymera-Therapeutics-Announces-Positive-Results-From-BROADEN2-Phase-2B-Clinical-Trial-Of-KT-621-A-First-In-Class-Oral-STAT6-Degrader-In-Patients-With-Moderate-To-Severe-Atopic-Dermatitis"],["Dermatology Times — 85% of biologic-eligible AD patients left behind","https://www.dermatologytimes.com/view/85-of-biologic-eligible-ad-patients-left-behind-can-kt-621-reach-them-"],["Dermatology Times — KT-621: early EASI and pruritus data","https://www.dermatologytimes.com/view/kt-621-in-atopic-dermatitis-what-early-easi-and-pruritus-data-show"]]}
+].map(function(x){x.img="";return x})}
+function mk(){var it=[],d=new Date(2026,10,20),cs=["أبحاث سريرية","أبحاث أساسية","وقاية","تقنيات"];function dd(n){var x=new Date(d);x.setDate(x.getDate()-n);return x.toISOString().slice(0,10)}
+ART.forEach(function(a,i){it.push({id:"a"+i,k:"art",t:a[0],c:a[1],s:a[2].split(". ")[0].replace(/\.$/,"")+".",b:a[2],img:"",d:dd(i)})});
+NEW.forEach(function(n,i){it.push({id:"n"+i,k:"news",t:n,c:"موجز",s:"ملخص تحريري تعريفي — استبدل هذا النص بالخبر الفعلي من لوحة التحكم.",b:"هذا خبر تجريبي. افتح لوحة التحكم لتحرير العنوان والنص والصورة والترجمات.",img:"",d:dd(Math.floor(i/2)),demo:1})});
+RES.forEach(function(r,i){var a=typeof r=="string"?[r,cs[i%4]]:r;it.push({id:"r"+i,k:"res",t:a[0],c:a[1],s:"ملخص بحثي تجريبي — استبدله بملخص البحث الفعلي مع ذكر المصدر.",b:"أضف هنا ملخص الدراسة بصياغتك الخاصة مع الإشارة إلى المصدر والمجلة.",img:"",d:dd(i*2),demo:1})});return REAL().concat(it)}
+function mkB(){return[{id:"b1",type:"ai",on:1},{id:"b2",type:"news",ref:"auto",on:1},{id:"b3",type:"art",ref:"auto",on:1}]}
+function H(x){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<x.length;i++){var c=x.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function init(){var s={},l=null;try{s=JSON.parse($("#site-data").textContent||"{}")}catch(e){}try{l=JSON.parse(localStorage.getItem("df_data2")||"null")}catch(e){}
+var b=(l&&l.v>(s.v||0))?l:s;if(!b||!b.items)b={v:0,items:mk()};if(!b.banners)b.banners=mkB();delete b.pw;if(!b.cred)b.cred=H("dermadmin:derm123");if(!b.email)b.email="info@dermafocus.co";return b}
+var PUB=(function(){try{return JSON.parse($("#site-data").textContent||"{}").v||0}catch(e){return 0}})(),D=init(),ROUTE="",ADM={ok:(function(){try{return sessionStorage.getItem("df_adm")=="1"}catch(e){return false}})(),tab:"news",edit:null,be:null,il:0,msg:""},SL={i:0,pl:true};
+function save(){D.v=Date.now();try{localStorage.setItem("df_data2",JSON.stringify(D));ADM.msg="تم الحفظ — ظهر في الموقع فورًا. اضغط «نشر» ليراه الزوار"}catch(e){ADM.msg="تعذر الحفظ المحلي (الصور كبيرة؟) — استخدم تنزيل HTML"}}
+/* ---------- عرض ---------- */
+function g(it,f){var x=lang&&it.tr&&it.tr[LN[lang]];return(x&&x[f])||it[f]||""}
+function hasTr(it){return!lang||!!(it.tr&&it.tr[LN[lang]]&&it.tr[LN[lang]].t)}
+function ph(it){var h=0,s=it.c||it.id||"x";for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;
+return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+h+',45%,35%)"/><stop offset="1" stop-color="hsl('+(h+50)+',55%,55%)"/></linearGradient></defs><rect width="400" height="250" fill="url(#g)"/><circle cx="320" cy="60" r="90" fill="#fff" opacity=".1"/><circle cx="70" cy="220" r="70" fill="#fff" opacity=".08"/></svg>')}
+function im(it){var i='<img class="im" loading="lazy" alt="" src="'+(it.img?esc(it.img):ph(it))+'">';return it.img?'<span class="imw">'+i+'<i></i></span>':i}
+var LC=["ar","fr","de","en"];function fd(s){try{return new Date(s).toLocaleDateString(LC[lang],{year:"numeric",month:"long",day:"numeric"})}catch(e){return s}}
+function by(k){return D.items.filter(function(x){return k?x.k==k:true}).sort(function(a,b){return b.d>a.d?1:b.d<a.d?-1:0})}
+function lk(it){return"#/"+it.k+"/"+it.id}function tg(it){return it.demo?'<span class="tg">'+t("demo")+'</span>':""}
+var AR=function(){return DIR[lang]=="rtl"?"←":"→"};
+function card(it){return'<a class="cd" href="'+lk(it)+'">'+im(it)+'<span class="cat" dir="auto">'+esc(g(it,"c"))+tg(it)+'</span><h3 dir="auto">'+esc(g(it,"t"))+'</h3><p dir="auto">'+esc(g(it,"s"))+'</p></a>'}
+function sec(k,n,c3){return'<section class="sec"><div class="sh"><h2>'+t("k_"+k)+'</h2><a href="#/'+k+'">'+t("all")+' '+AR()+'</a></div><div class="g'+(c3?' g3':'')+'">'+by(k).slice(0,n).map(card).join("")+'</div></section>'}
+var LIQ=`<svg class="liq" viewBox="0 0 640 240" focusable="false"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#d9f3ee" stop-opacity=".55"/><stop offset="1" stop-color="#9fe0c0" stop-opacity=".3"/></linearGradient><filter id="lq" x="-10%" y="-25%" width="120%" height="150%"><feOffset in="SourceGraphic" dx="0" dy="0" result="d"/><feGaussianBlur in="d" stdDeviation="1.1" result="b"/><feSpecularLighting in="b" surfaceScale="7" specularConstant="1.1" specularExponent="24" lighting-color="#ffffff" result="s"><fePointLight x="110" y="-50" z="170"/></feSpecularLighting><feComposite in="s" in2="d" operator="in" result="sp"/><feMerge><feMergeNode in="d"/><feMergeNode in="sp"/></feMerge></filter></defs><text x="320" y="190" text-anchor="middle" font-family="Almarai,Arial,sans-serif" font-weight="800" font-size="236" fill="url(#lg1)" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" filter="url(#lq)" style="paint-order:stroke">2027</text></svg>`;
+function bs(b,f){var v=b[f];return v&&(v[LN[lang]]||v.ar)||""}
+function banner(b,i){var on=i?"":" on";
+if(b.type=="ai"){return'<article class="slide wel'+on+'"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><div class="wi2"><div class="sc"><span class="sk">derma focus · 2027</span><h2>'+esc(bs(b,"ttl")||t("aiT"))+'</h2><p>'+esc(bs(b,"txt")||t("aiX"))+'</p><div class="acts"><button class="btn" data-ai type="button">'+esc(bs(b,"btn")||t("aiB"))+'</button><a class="btn sm" href="#/news">'+t("k_news")+'</a></div></div><div class="yr" aria-hidden="true">'+LIQ+'<ul class="chips"><li>'+t("k_news")+'</li><li>'+t("k_art")+'</li><li>'+t("k_res")+'</li><li>AI</li></ul></div></div></article>'}
+var it=null;if(b.type=="news"||b.type=="art")it=(b.ref&&b.ref!="auto"&&D.items.filter(function(x){return x.id==b.ref})[0])||by(b.type)[0];
+var real=b.img||(it&&it.img),img=real||ph(it||{c:b.id}),href=b.type=="custom"?(b.lk||"#/"):(it?lk(it):"#/"),kk=b.type=="custom"?"derma focus":t("k_"+b.type);
+return'<article class="slide'+on+'"><img class="im" alt="" src="'+esc(img)+'">'+(real?'<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>':"")+'<div class="sc"><span class="sk">'+kk+'</span><h2 dir="auto">'+esc(bs(b,"ttl")||(it?g(it,"t"):""))+'</h2><p dir="auto">'+esc(bs(b,"txt")||(it?g(it,"s"):""))+'</p><a class="btn" href="'+esc(href)+'">'+esc(bs(b,"btn")||t("read"))+'</a></div></article>'}
+function slider(){var l=D.banners.filter(function(b){return b.on!=0});if(!l.length)return"";
+return'<div class="sl" id="sl" role="region" aria-roledescription="carousel" aria-label="'+t("sld")+'"><div id="sls">'+l.map(banner).join("")+'</div><div class="ctl"><button class="tb" type="button" data-s="p" aria-label="'+t("prv")+'">'+(DIR[lang]=="rtl"?"›":"‹")+'</button><button class="tb" type="button" data-s="t" id="spl">'+(SL.pl?"❚❚":"▶")+'</button><span class="dots">'+l.map(function(x,i){return'<button class="sdot" type="button" data-s="'+i+'"'+(i?'':' aria-current="true"')+' aria-label="'+(i+1)+'"></button>'}).join("")+'</span><button class="tb" type="button" data-s="n" aria-label="'+t("nxt")+'">'+(DIR[lang]=="rtl"?"‹":"›")+'</button></div></div>'}
+function bindSlider(){var sl=$("#sl");clearInterval(SL.tm);if(!sl)return;var sd=[].slice.call(sl.querySelectorAll(".slide")),ds=[].slice.call(sl.querySelectorAll(".sdot")),n=sd.length;SL.i=0;
+function show(k){SL.i=(k+n)%n;sd.forEach(function(e,j){e.classList.toggle("on",j==SL.i)});ds.forEach(function(e,j){e.setAttribute("aria-current",j==SL.i)})}
+function run(){clearInterval(SL.tm);if(SL.pl&&n>1&&!matchMedia("(prefers-reduced-motion:reduce)").matches)SL.tm=setInterval(function(){show(SL.i+1)},6500)}
+sl.onclick=function(e){var b=e.target.closest("[data-s]");if(!b)return;var a=b.dataset.s;if(a=="p")show(SL.i-1);else if(a=="n")show(SL.i+1);else if(a=="t"){SL.pl=!SL.pl;b.textContent=SL.pl?"❚❚":"▶"}else show(+a);run()};
+var x0=0;sl.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});sl.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45){var nx=DIR[lang]=="rtl"?dx>0:dx<0;show(SL.i+(nx?1:-1));run()}},{passive:true});
+sl.onmouseenter=function(){clearInterval(SL.tm)};sl.onmouseleave=run;run()}
+/* ---------- صفحات ---------- */
+function home(){var n=by("news"),a=n[0],s=n.slice(1,5),rs=by("res").slice(0,5);
+var hero=a?'<div class="hero"><a class="big" href="'+lk(a)+'">'+im(a)+'<span class="cat" dir="auto" style="display:block;margin-top:12px">'+esc(g(a,"c"))+tg(a)+'</span><h2 dir="auto">'+esc(g(a,"t"))+'</h2><p class="mu" dir="auto">'+esc(g(a,"s"))+'</p></a><div class="sd">'+s.map(function(x){return'<a href="'+lk(x)+'">'+im(x)+'<span><span class="cat" dir="auto">'+esc(g(x,"c"))+'</span><h3 dir="auto">'+esc(g(x,"t"))+'</h3><span class="mu">'+fd(x.d)+'</span></span></a>'}).join("")+'</div></div>':"";
+return slider()+hero+'<section class="sec"><div class="sh"><h2>'+t("latest")+'</h2><a href="#/news">'+t("all")+' '+AR()+'</a></div><div class="g">'+n.slice(5,13).map(card).join("")+'</div></section>'+sec("art",6,1)+
+'<section class="sec"><div class="sh"><h2>'+t("k_res")+'</h2><a href="#/res">'+t("all")+' '+AR()+'</a></div><div class="rl">'+rs.map(function(x,i){return'<a href="'+lk(x)+'"><span class="n">'+(i+1)+'</span><span><span class="cat" dir="auto">'+esc(g(x,"c"))+tg(x)+'</span><h3 dir="auto">'+esc(g(x,"t"))+'</h3><span class="mu">'+fd(x.d)+'</span></span></a>'}).join("")+'</div></section>'}
+function listPg(k){var q=($("#q").value||"").trim().toLowerCase(),l=by(k).filter(function(x){return!q||(g(x,"t")+g(x,"s")+g(x,"c")).toLowerCase().indexOf(q)>-1});
+return'<div class="lp"><h1 class="pg">'+t("k_"+k)+'</h1><p class="mu">'+l.length+' '+t("cnt")+'</p><div class="g">'+l.map(card).join("")+'</div></div>'}
+function srcH(it){if(!it.src||!it.src.length)return"";return'<div class="srcs"><h3>'+t("srcs")+'</h3><ul>'+it.src.map(function(x){return'<li><a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a></li>'}).join("")+'</ul></div>'}
+function detail(k,id){var it=D.items.filter(function(x){return x.id==id})[0];if(!it)return'<p>'+t("nf")+' <a href="#/">'+t("home")+'</a></p>';
+var tr=hasTr(it),rel=by(k).filter(function(x){return x.id!=id}).slice(0,4),body=String(g(it,"b")||g(it,"s")).split("\n").filter(function(p){return p.trim()}).map(function(p){return p.indexOf("## ")==0?'<h2 class="ah">'+esc(p.slice(3))+'</h2>':'<p>'+esc(p)+'</p>'}).join("");
+return'<div class="art"><div class="crumb"><a href="#/">'+t("home")+'</a> / <a href="#/'+k+'">'+t("k_"+k)+'</a></div><span class="cat" dir="auto">'+esc(g(it,"c"))+tg(it)+'</span><h1 dir="auto">'+esc(g(it,"t"))+'</h1><p class="mu" style="margin:0">'+fd(it.d)+'</p>'+(tr?"":'<p class="nt">'+t("noTr")+'</p>')+im(it)+'<div'+(tr?'':' lang="ar" dir="rtl"')+'>'+body+'</div>'+srcH(it)+'<p class="mu note">'+t("disc")+'</p></div><section class="sec"><div class="sh"><h2>'+t("more")+' '+t("k_"+k)+'</h2></div><div class="g">'+rel.map(card).join("")+'</div></section>'}
+/* ---------- لوحة التحكم (بالعربية) ---------- */
+var AK={news:"الأخبار",art:"المقالات",res:"الأبحاث"},BT={ai:"إعلان 2027 / الذكاء الاصطناعي",news:"خبر",art:"مقال",custom:"رابط مخصص"};
+function lt(sel){return'<div class="acts">'+NM.map(function(n,i){return'<button class="btn o'+(sel==i?' on':'')+'" data-a="lt" data-v="'+i+'">'+n+'</button>'}).join("")+'</div>'}
+function admin(){var h='<div dir="rtl">';if(!ADM.ok)return h+'<div class="ap" style="max-width:420px;margin:30px auto"><h2>لوحة التحكم</h2><label for="apu">اسم المستخدم</label><input id="apu" dir="ltr" autocomplete="username"><label for="apw">كلمة المرور</label><input id="apw" type="password" dir="ltr" autocomplete="current-password"><p class="ac"><button class="btn" data-a="login">دخول</button></p><p class="mu">'+esc(ADM.msg)+'</p></div></div>';
+if(ADM.edit)return h+itemForm()+'</div>';if(ADM.be)return h+banForm()+'</div>';
+var tabs=KS.map(function(k){return'<button class="btn o'+(ADM.tab==k?' on':'')+'" data-a="tab" data-v="'+k+'">'+AK[k]+' ('+by(k).length+')</button>'}).join("")+'<button class="btn o'+(ADM.tab=="ban"?' on':'')+'" data-a="tab" data-v="ban">البنرات الرئيسية</button><button class="btn o'+(ADM.tab=="set"?' on':'')+'" data-a="tab" data-v="set">الإعدادات</button>';
+var body;if(ADM.tab=="ban")body='<p class="mu">البنرات تظهر بهذا الترتيب أعلى الصفحة الرئيسية.</p>'+D.banners.map(function(b,i){var it=b.type=="news"||b.type=="art"?(b.ref&&b.ref!="auto"?D.items.filter(function(x){return x.id==b.ref})[0]:by(b.type)[0]):null;
+return'<div class="row"><img class="im" alt="" src="'+esc(b.img||(it&&it.img)||ph(it||{c:b.id}))+'"><div><b>'+BT[b.type]+(b.on==0?' (مخفي)':'')+'</b><div class="mu">'+esc(bs(b,"ttl")||(it?it.t:b.type=="ai"?T.aiT[0]:""))+'</div></div><div class="ac"><button class="btn o" data-a="bup" data-v="'+b.id+'">↑</button><button class="btn o" data-a="bdn" data-v="'+b.id+'">↓</button><button class="btn o" data-a="bed" data-v="'+b.id+'">تعديل</button><button class="btn d" data-a="bdl" data-v="'+b.id+'">حذف</button></div></div>'}).join("")+'<div class="ac"><button class="btn" data-a="badd">＋ إضافة بنر</button></div>';
+else if(ADM.tab=="set")body='<label>البريد الإلكتروني الخاص بنا (يظهر في الفوتر وتصل إليه طلبات الاشتراك)</label><input id="se" type="email" dir="ltr" value="'+esc(D.email)+'"><div class="ac"><button class="btn" data-a="sse">حفظ البريد</button><button class="btn o" data-a="pw">تغيير كلمة المرور</button><button class="btn o" data-a="reset">إعادة الضبط</button></div>';
+else body=by(ADM.tab).map(function(x){return'<div class="row">'+im(x)+'<div><b>'+esc(x.t)+'</b><div class="mu">'+esc(x.c)+' · '+x.d+' · ترجمات: '+(["fr","de","en"].filter(function(l){return x.tr&&x.tr[l]&&x.tr[l].t}).join(" ")||"—")+'</div></div><div class="ac"><button class="btn o" data-a="edit" data-v="'+x.id+'">تعديل</button><button class="btn d" data-a="del" data-v="'+x.id+'">حذف</button></div></div>'}).join("");
+var pend=D.v>PUB;return h+'<h1 class="pg">لوحة التحكم</h1><div class="ap pub'+(pend?" pend":"")+'"><b>'+(pend?"لديك تعديلات لم تُنشر بعد":"كل التعديلات منشورة")+'</b><p class="mu">عدّل وسيظهر التغيير عندك فورًا. لإظهاره لكل الزوار: اضغط «نشر التعديلات» ثم ارفع ملف index.html المُنزَّل مكان القديم.</p><div class="ac"><button class="btn" data-a="dl">⬆ نشر التعديلات</button></div></div><div class="ac" style="margin-top:18px">'+(ADM.tab!="ban"&&ADM.tab!="set"?'<button class="btn" data-a="add">＋ إضافة '+AK[ADM.tab]+'</button>':'')+'<button class="btn o" data-a="out">خروج</button></div><p class="mu" role="status">'+esc(ADM.msg)+'</p><div class="tabs">'+tabs+'</div><div class="ap">'+body+'</div></div>'}
+function cur(){return D.items.filter(function(x){return x.id==ADM.edit})[0]}
+function itemForm(){var it=cur(),l=ADM.il,x=l?((it.tr||{})[LN[l]]||{}):it;
+return'<h1 class="pg">'+(it.nw?"إضافة":"تعديل")+'</h1><div class="ap"><label>القسم</label><select id="fk">'+KS.map(function(k){return'<option value="'+k+'"'+(k==it.k?' selected':'')+'>'+AK[k]+'</option>'}).join("")+'</select><label>التاريخ</label><input id="fd" type="date" value="'+esc(it.d)+'"><label>صورة الغلاف</label><input id="fi" type="file" accept="image/*"><div class="pv">'+im(it)+'</div><div class="ac"><button class="btn o" data-a="rimg">إزالة الصورة</button></div><hr style="border:0;border-top:1px solid var(--ln);margin:18px 0"><b>لغة المحتوى (العربية هي الأصل؛ الترجمات اختيارية)</b>'+lt(l)+'<label>العنوان</label><input id="ft" dir="auto" value="'+esc(x.t||"")+'"><label>التصنيف</label><input id="fc" dir="auto" value="'+esc(x.c||"")+'"><label>ملخص قصير</label><textarea id="fs" dir="auto" rows="2">'+esc(x.s||"")+'</textarea><label>النص الكامل (فقرة لكل سطر)</label><textarea id="fb" dir="auto" rows="9">'+esc(x.b||"")+'</textarea><div class="ac"><button class="btn" data-a="sv">حفظ</button><button class="btn o" data-a="cn">إلغاء</button></div></div>'}
+function pull(){var it=cur();if(!it||!$("#ft"))return;it.k=$("#fk").value;it.d=$("#fd").value||it.d;var v={t:$("#ft").value,c:$("#fc").value,s:$("#fs").value,b:$("#fb").value};if(ADM.il){it.tr=it.tr||{};it.tr[LN[ADM.il]]=v}else{it.t=v.t;it.c=v.c;it.s=v.s;it.b=v.b}}
+function bcur(){return D.banners.filter(function(b){return b.id==ADM.be})[0]}
+function banForm(){var b=bcur(),l=ADM.il,f=function(k){return(b[k]&&b[k][LN[l]])||""};
+return'<h1 class="pg">تعديل البنر</h1><div class="ap"><label>النوع</label><select id="bt">'+Object.keys(BT).map(function(k){return'<option value="'+k+'"'+(k==b.type?' selected':'')+'>'+BT[k]+'</option>'}).join("")+'</select>'+(b.type=="news"||b.type=="art"?'<label>المحتوى المعروض</label><select id="br"><option value="auto">الأحدث تلقائياً</option>'+by(b.type).map(function(x){return'<option value="'+x.id+'"'+(b.ref==x.id?' selected':'')+'>'+esc(x.t)+'</option>'}).join("")+'</select>':'')+(b.type=="custom"?'<label>الرابط (مثل #/news أو https://…)</label><input id="bl" dir="ltr" value="'+esc(b.lk||"")+'">':'')+'<label><input id="bo" type="checkbox"'+(b.on!=0?' checked':'')+'> إظهار البنر</label><label>صورة البنر (اختياري)</label><input id="bi" type="file" accept="image/*">'+(b.img?'<div class="pv"><img class="im" alt="" src="'+esc(b.img)+'"></div><div class="ac"><button class="btn o" data-a="brimg">إزالة الصورة</button></div>':'')+'<hr style="border:0;border-top:1px solid var(--ln);margin:18px 0"><b>النصوص حسب اللغة (اتركها فارغة لاستخدام النص الافتراضي/نص الخبر)</b>'+lt(l)+'<label>العنوان</label><input id="bT" dir="auto" value="'+esc(f("ttl"))+'"><label>النص</label><textarea id="bX" dir="auto" rows="3">'+esc(f("txt"))+'</textarea><label>نص الزر</label><input id="bB" dir="auto" value="'+esc(f("btn"))+'"><div class="ac"><button class="btn" data-a="bsv">حفظ</button><button class="btn o" data-a="bcn">إلغاء</button></div></div>'}
+function bpull(){var b=bcur();if(!b||!$("#bt"))return;b.type=$("#bt").value;if($("#br"))b.ref=$("#br").value;if($("#bl"))b.lk=$("#bl").value;b.on=$("#bo").checked?1:0;var L=LN[ADM.il];[["ttl","#bT"],["txt","#bX"],["btn","#bB"]].forEach(function(p){b[p[0]]=b[p[0]]||{};b[p[0]][L]=$(p[1]).value})}
+function shrink(f,m,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.82))};i.src=r.result};r.readAsDataURL(f)}
+function dl(){var c=document.documentElement.cloneNode(true);c.querySelector("#site-data").textContent=JSON.stringify(D).replace(/</g,"\\u003c");["#app","#fo","#nav","#lg","#ex"].forEach(function(s){c.querySelector(s).innerHTML=""});c.removeAttribute("data-theme");c.setAttribute("lang","ar");c.setAttribute("dir","rtl");
+var b=new Blob(["<!DOCTYPE html>\n"+c.outerHTML],{type:"text/html"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="index.html";document.body.appendChild(a);a.click();a.remove()}
+/* ---------- الهيكل ---------- */
+var SOC=[["Instagram",'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>'],["TikTok",'<path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.3 1.9 3.8 4.5 4"/>'],["Email",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],["X",'<path d="M5 5l14 14M19 5 5 19"/>'],["Facebook",'<path d="M14 8h2.5V4.5H14a3.5 3.5 0 0 0-3.5 3.5v2H8v3.5h2.5V21H14v-7.5h2.5l.5-3.5h-3z"/>']];
+function chrome(){var d=document.documentElement;d.lang=LC[lang];d.dir=DIR[lang];$("#q").placeholder=t("q");
+$("#dt").textContent=new Date().toLocaleDateString(LC[lang],{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+$("#lg").innerHTML=NM.map(function(n,i){return'<button class="tb" type="button" data-l="'+i+'" aria-pressed="'+(lang==i)+'">'+n+'</button>'}).join("");
+$("#nav").innerHTML=[["#/",t("home"),""],["#/news",t("k_news"),"news"],["#/art",t("k_art"),"art"],["#/res",t("k_res"),"res"]].map(function(x){var on=x[2]?ROUTE.split("/")[0]==x[2]:ROUTE==""||ROUTE=="/";return'<a href="'+x[0]+'"'+(on?' class="on"':'')+'>'+x[1]+'</a>'}).join("");
+var em=D.email?'<p style="margin-top:10px"><a dir="ltr" href="mailto:'+esc(D.email)+'">✉ '+esc(D.email)+'</a></p>':"";
+$("#fo").innerHTML='<div class="fg"><div><a class="brand" href="#/" style="color:#fff">derma <b>focus</b></a><p style="margin-top:8px">'+t("tag")+'</p><p style="margin-top:8px">'+t("fdesc")+'</p>'+em+'<p style="margin-top:12px"><button class="ai" data-ai data-ail type="button"></button></p><div class="soc">'+SOC.map(function(x){return'<a class="si" aria-label="'+x[0]+'"'+(x[0]=="Email"&&D.email?' href="mailto:'+esc(D.email)+'"':' href="#"')+'><svg viewBox="0 0 24 24">'+x[1]+'</svg></a>'}).join("")+'</div></div><div><h3>'+t("fw")+'</h3><ul><li><a href="#/news">'+t("fw1")+'</a></li><li><a href="#/art">'+t("fw2")+'</a></li><li><a href="#/res">'+t("fw3")+'</a></li><li><a href="#" data-ai>'+AIN+' — '+t("fw4")+'</a></li></ul></div><div><h3>'+t("fs")+'</h3><ul><li><a href="#/news">'+t("k_news")+'</a></li><li><a href="#/art">'+t("k_art")+'</a></li><li><a href="#/res">'+t("k_res")+'</a></li></ul></div><div><h3>'+t("fnl")+'</h3><p style="margin-bottom:8px">'+t("fnlx")+'</p><form id="nlf" novalidate><label class="vh" for="nle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">'+t("fe")+'</label><input id="nle" type="email" maxlength="160" autocomplete="email" placeholder="'+t("fe")+'" dir="ltr"><button class="btn" type="submit">'+t("fsub")+'</button><label class="fc"><input type="checkbox" id="nlc"><span>'+t("fnlc")+'</span></label><p id="nlm" role="status"></p></form></div></div><div class="fb"><span>© '+new Date().getFullYear()+' derma focus — '+t("copy")+'</span><a dir="ltr" href="mailto:'+esc(D.email)+'">'+esc(D.email)+'</a><span>'+t("disc")+'</span></div>';
+document.querySelectorAll("[data-ail]").forEach(function(b){b.innerHTML=SP+'<span class="al">'+AIN+'</span>';b.setAttribute("aria-label",AIN)});
+var SND='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+$("#ex").innerHTML=ROUTE.split("/")[0]=="admin"?"":'<div class="exg"><div class="aix"><h2>'+SP+AIN+'</h2><p style="color:#e3eef5;margin:0">'+t("aiD")+'</p><button class="cin" type="button" data-ai><span>'+t("aiPh")+'</span><span class="s" aria-hidden="true">'+SND+'</span></button></div><form class="sgx" id="sgf" novalidate><h2>💬 '+t("sgT")+'</h2><p class="mu" style="font-size:15px">'+t("sgX")+'</p><label for="sgt" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+t("sgP")+'</label><textarea id="sgt" maxlength="1200" dir="auto" placeholder="'+t("sgP")+'"></textarea><button class="btn" type="submit">'+t("sgB")+'</button><p id="sgm" role="status"></p></form></div>';
+if($("#sgf"))$("#sgf").onsubmit=function(e){e.preventDefault();var v=$("#sgt").value.trim(),m=$("#sgm");if(!v){m.textContent=t("sgE");return}if(!D.email){m.textContent=t("sgNs");return}m.textContent=t("sgOk");location.href="mailto:"+D.email+"?subject="+encodeURIComponent("Suggestion — derma focus")+"&body="+encodeURIComponent(v)};
+$("#mp").textContent=t("aiS");$("#mx").textContent=t("aiD");$("#mc").textContent=t("ok");
+$("#nlf").onsubmit=function(e){e.preventDefault();var m=$("#nlm"),v=$("#nle").value.trim();m.textContent=!/^\S+@\S+\.\S+$/.test(v)?t("fbe"):!$("#nlc").checked?t("fbc"):D.email?t("fok"):t("fns");
+if(/^\S+@\S+\.\S+$/.test(v)&&$("#nlc").checked&&D.email)location.href="mailto:"+D.email+"?subject="+encodeURIComponent("Newsletter subscription")+"&body="+encodeURIComponent("Please subscribe: "+v)}}
+function reveal(){var d=document.documentElement;if(!("IntersectionObserver"in window)||ROUTE.split("/")[0]=="admin"){d.classList.remove("rvj");return}d.classList.add("rvj");var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.06,rootMargin:"0px 0px -30px 0px"});document.querySelectorAll("#app>*,#ex>.exg>*").forEach(function(n){n.classList.add("rv");o.observe(n)})}
+function render(){ROUTE=(location.hash||"#/").slice(2);var p=ROUTE.split("/"),h;
+if(p[0]=="admin")h=admin();else if(KS.indexOf(p[0])>-1&&p[1])h=detail(p[0],p[1]);else if(KS.indexOf(p[0])>-1)h=listPg(p[0]);else h=home();
+$("#app").innerHTML=h;chrome();bindSlider();reveal();var it=p[1]&&D.items.filter(function(x){return x.id==p[1]})[0];document.title=(it?g(it,"t")+" — ":"")+"derma focus"}
+addEventListener("hashchange",function(){ADM.edit=null;ADM.be=null;render();scrollTo(0,0)});
+$("#q").addEventListener("input",function(){var p=ROUTE.split("/")[0];if(KS.indexOf(p)<0)location.hash="#/news";else render()});
+document.addEventListener("keydown",function(e){if(e.key=="Enter"&&(e.target.id=="apw"||e.target.id=="apu")){e.preventDefault();var b=$("[data-a=login]");if(b)b.click()}});
+$("#th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")=="dark"?"light":"dark";r.setAttribute("data-theme",d);try{localStorage.setItem("df_theme",d)}catch(e){}};
+document.addEventListener("click",function(e){var a=e.target.closest("[data-ai]");if(a){e.preventDefault();$("#md").classList.add("on");return}
+if(e.target.id=="mc"||e.target.id=="md"){$("#md").classList.remove("on");return}
+var L=e.target.closest("[data-l]");if(L){lang=+L.dataset.l;try{localStorage.setItem("df_lang",lang)}catch(x){}render();return}
+var b=e.target.closest("[data-a]");if(!b)return;var v=b.dataset.v,x=b.dataset.a;ADM.msg="";
+if(x=="login"){if(H(($("#apu").value||"").trim().toLowerCase()+":"+$("#apw").value)==D.cred){ADM.ok=true;try{sessionStorage.setItem("df_adm","1")}catch(e){}}else ADM.msg="اسم المستخدم أو كلمة المرور غير صحيحة"}
+else if(x=="out"){ADM.ok=false;try{sessionStorage.removeItem("df_adm")}catch(e){}}else if(x=="tab")ADM.tab=v;
+else if(x=="add"){var n={id:"x"+Date.now(),k:ADM.tab,t:"",c:"",d:new Date().toISOString().slice(0,10),s:"",b:"",img:"",nw:1};D.items.unshift(n);ADM.edit=n.id;ADM.il=0}
+else if(x=="edit"){ADM.edit=v;ADM.il=0}
+else if(x=="del"){if(confirm("حذف هذا العنصر؟")){D.items=D.items.filter(function(i){return i.id!=v});save()}}
+else if(x=="lt"){if(ADM.edit)pull();else bpull();ADM.il=+v}
+else if(x=="rimg"){pull();cur().img=""}
+else if(x=="sv"){pull();var it=cur();if(!it.t.trim()){alert("العنوان العربي مطلوب (لغة الأصل)");ADM.il=0;render();return}delete it.nw;delete it.demo;ADM.tab=it.k;ADM.edit=null;save()}
+else if(x=="cn"){var c=cur();if(c&&c.nw)D.items=D.items.filter(function(i){return i.id!=c.id});ADM.edit=null}
+else if(x=="badd"){var nb={id:"b"+Date.now(),type:"news",ref:"auto",on:1};D.banners.push(nb);ADM.be=nb.id;ADM.il=0}
+else if(x=="bed"){ADM.be=v;ADM.il=0}
+else if(x=="bdl"){if(confirm("حذف البنر؟")){D.banners=D.banners.filter(function(i){return i.id!=v});save()}}
+else if(x=="bup"||x=="bdn"){var i=D.banners.findIndex(function(z){return z.id==v}),j=x=="bup"?i-1:i+1;if(j>=0&&j<D.banners.length){var tmp=D.banners[i];D.banners[i]=D.banners[j];D.banners[j]=tmp;save()}}
+else if(x=="brimg"){bpull();bcur().img=""}
+else if(x=="bsv"){bpull();ADM.be=null;save()}else if(x=="bcn")ADM.be=null;
+else if(x=="sse"){D.email=$("#se").value.trim();save()}
+else if(x=="dl"){dl();PUB=D.v;ADM.msg="تم تنزيل index.html — ارفعه مكان الملف القديم في الاستضافة ليظهر للزوار"}
+else if(x=="pw"){var p=prompt("كلمة المرور الجديدة (6 أحرف على الأقل)");if(p&&p.length>=6){D.cred=H("dermadmin:"+p);save()}}
+else if(x=="reset"){if(confirm("استعادة المحتوى الأولي؟ ستفقد تعديلاتك.")){D={v:Date.now(),cred:D.cred,email:D.email,items:mk(),banners:mkB()};save()}}
+render()});
+document.addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;
+if(e.target.id=="fi"){pull();shrink(f,900,function(u){cur().img=u;render()})}
+else if(e.target.id=="bi"){bpull();shrink(f,1400,function(u){bcur().img=u;render()})}});
+render();
+</script></body></html>
